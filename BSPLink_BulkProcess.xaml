@@ -1,0 +1,989 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="BSPLink_Compare" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mg="clr-namespace:Microsoft.Graph;assembly=Microsoft.Graph" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="BreakTriggerScopeInArgument" Type="InArgument(x:String)" />
+    <x:Property Name="in_TicketBSPLink" Type="InArgument(x:String)" />
+    <x:Property Name="in_BSPLinkURL" Type="InArgument(x:String)" />
+    <x:Property Name="In_IATAGroup" Type="InArgument(x:String)" />
+    <x:Property Name="in_NonRefundFare" Type="InArgument(x:String)" />
+    <x:Property Name="in_NonRefundTax" Type="InArgument(x:String)" />
+    <x:Property Name="in_TotalCharge" Type="InArgument(x:String)" />
+    <x:Property Name="in_COMMAmount" Type="InArgument(x:String)" />
+    <x:Property Name="in_COMM" Type="InArgument(x:String)" />
+    <x:Property Name="in_TotalCash" Type="InArgument(x:String)" />
+    <x:Property Name="in_TotalCC" Type="InArgument(x:String)" />
+    <x:Property Name="in_TotalTicketValue" Type="InArgument(x:String)" />
+    <x:Property Name="in_CashTax" Type="InArgument(x:String)" />
+    <x:Property Name="in_CCTax" Type="InArgument(x:String)" />
+    <x:Property Name="in_Penalty" Type="InArgument(x:String)" />
+    <x:Property Name="in_BSPLinkRemarks" Type="InArgument(x:String)" />
+    <x:Property Name="in_RoboticRemarks" Type="InArgument(x:String)" />
+    <x:Property Name="in_IATA" Type="InArgument(x:String)" />
+    <x:Property Name="in_Ticketcurrency" Type="InArgument(x:String)" />
+    <x:Property Name="in_Airline" Type="InArgument(x:String)" />
+    <x:Property Name="out_RobotRemarks" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusTicketBSPLink" Type="OutArgument(x:String)" />
+  </x:Members>
+  <this:BSPLink_Compare.in_BSPLinkURL>
+    <InArgument x:TypeArguments="x:String" />
+  </this:BSPLink_Compare.in_BSPLinkURL>
+  <this:BSPLink_Compare.In_IATAGroup>
+    <InArgument x:TypeArguments="x:String" />
+  </this:BSPLink_Compare.In_IATAGroup>
+  <this:BSPLink_Compare.in_Airline>
+    <InArgument x:TypeArguments="x:String" />
+  </this:BSPLink_Compare.in_Airline>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>660,1302.6666666666667</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>BSPLink_Compare_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>Microsoft.Graph</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Contracts</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Excel</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Files.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Files.Models</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Excel.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Excel.Models</x:String>
+      <x:String>UiPath.Shared.Activities.Business</x:String>
+      <x:String>UiPath.Excel.Model</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.Azure.Models</x:String>
+      <x:String>UiPath.ConnectionClient</x:String>
+      <x:String>UiPath.ConnectionClient.Contracts</x:String>
+      <x:String>UiPath.Azure.Activities</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Excel.Filters</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Excel.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Filters</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Utilities</x:String>
+      <x:String>UiPath.Shared.Activities.Triggers</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Excel.Triggers</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>ConnectionClient</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Azure</AssemblyReference>
+      <AssemblyReference>UiPath.Azure.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="BSPLink_BulkProcess" sap:VirtualizedContainerService.HintSize="702,2926.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="Username" />
+      <Variable x:TypeArguments="ss:SecureString" Name="Password" />
+      <Variable x:TypeArguments="x:String" Name="SiteUrl" />
+      <Variable x:TypeArguments="x:String" Name="SubFolder" />
+      <Variable x:TypeArguments="x:String" Default="a16a30f0-446a-4212-92ba-a78516469280" Name="AzureTenant" />
+      <Variable x:TypeArguments="mg:DriveItem[]" Name="Data_file" />
+      <Variable x:TypeArguments="x:String" Default="c750b502-0a8e-4e92-b5a1-dce049dbd9d6" Name="AzureAppId" />
+      <Variable x:TypeArguments="s:String[]" Name="DefaultBotFolders" />
+      <Variable x:TypeArguments="x:String" Name="FolderPath" />
+      <Variable x:TypeArguments="mg:DriveItem" Name="DriveItem" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_IATABSPLINK" />
+      <Variable x:TypeArguments="x:String" Name="output_IATA" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message in get ticket information" sap:VirtualizedContainerService.HintSize="702,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;BSPLink_GetComission.xaml : Start Get Comission on BSPLink&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <Sequence DisplayName="CHoose User ID" sap:VirtualizedContainerService.HintSize="702,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_25">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Sequence DisplayName="klik service" sap:VirtualizedContainerService.HintSize="546,832" sap2010:WorkflowViewState.IdRef="Sequence_21">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Chrome: Find IATA services - IATA Customer Portal" sap:VirtualizedContainerService.HintSize="484,721.3333333333334" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" ScopeGuid="cf13b239-a0c6-4f2c-a4cf-3634ff9039b5" Version="V2">
+          <uix:NApplicationCard.Body>
+            <ActivityAction x:TypeArguments="x:Object">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,502.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Mouse Scroll" sap:VirtualizedContainerService.HintSize="388,239.33333333333334" sap2010:WorkflowViewState.IdRef="NMouseScroll_1" InteractionMode="HardwareEvents" MovementUnits="10" Version="V3">
+                  <uix:NMouseScroll.SearchedElement>
+                    <uix:SearchedElement>
+                      <uix:SearchedElement.Target>
+                        <uix:TargetAnchorable BrowserURL="https://portal.iata.org/s/services?tab=myServices" CvElementArea="707, 607, 205, 67" CvTextArea="732, 628, 155, 24" CvTextArgument="Go to Service" CvType="Button" DesignTimeRectangle="711, 611, 199, 60" DesignTimeScaleFactor="1.5" ElementType="Button" FriendlyName="'Go to Service'" FullSelectorArgument="&lt;webctrl aaname='Go to Service' tag='BUTTON' idx='1' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Go to Service' tag='BUTTON' type='button' class='slds-button slds-button_neutral' check:text='Go to Service' /&gt;" Guid="183cad0f-74a0-4fb3-b60e-e90e16ed45e3" InformativeScreenshot="9090ac5dee209cad63e29824f31ace80.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Find IATA services - IATA Customer Portal' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target CvTextArea="465, 424, 108, 25" CvTextArgument="BSPLink" CvType="Text" DesignTimeRectangle="467, 419, 105, 35" FriendlyName="'BSPLink'" FullSelectorArgument="&lt;webctrl sfl-path='siteforceCommunityApp/siteforceRouterInitializer/siteforceGeneratedpageA8a4f4ffE4e14612Ba8f3f4554155745C145/cPortalServicesPage' tag='C-PORTAL-SERVICES-PAGE' /&gt;&lt;webctrl aaname='BSPLink' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl sfl-path='siteforceCommunityApp/siteforceRouterInitializer/siteforceGeneratedpageA8a4f4ffE4e14612Ba8f3f4554155745C145/cPortalServicesPage' tag='C-PORTAL-SERVICES-PAGE' /&gt;&lt;webctrl aaname='BSPLink' tag='SPAN' type='' class='' check:innerText='BSPLink' /&gt;" SearchSteps="FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:SearchedElement.Target>
+                      <uix:SearchedElement.Timeout>
+                        <InArgument x:TypeArguments="x:Double" />
+                      </uix:SearchedElement.Timeout>
+                    </uix:SearchedElement>
+                  </uix:NMouseScroll.SearchedElement>
+                </uix:NMouseScroll>
+                <ui:Click AlterIfDisabled="{x:Null}" CursorPosition="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_DOUBLE" DisplayName="Click 'SPAN'" sap:VirtualizedContainerService.HintSize="388,107.33333333333333" sap2010:WorkflowViewState.IdRef="Click_4" KeyModifiers="None" MouseButton="BTN_LEFT">
+                  <ui:Click.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d47c1e04-aeed-4ba7-883f-c82e578cbd71" InformativeScreenshot="fe6808686064bf3bdf1dddb2558ba47c" Selector="&lt;webctrl omit:sfl-path='siteforceCommunityApp/siteforceRouterInitializer/siteforceGeneratedpageA8a4f4ffE4e14612Ba8f3f4554155745C145/cPortalServicesPage' tag='C-PORTAL-SERVICES-PAGE' /&gt;&lt;webctrl aaname='Go to Service' tag='BUTTON' /&gt;" WaitForReady="INTERACTIVE">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                    </ui:Target>
+                  </ui:Click.Target>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:Click>
+              </Sequence>
+            </ActivityAction>
+          </uix:NApplicationCard.Body>
+          <uix:NApplicationCard.TargetApp>
+            <uix:TargetApp Area="-11, -11, 1942, 1102" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABM0lEQVQ4T83SvytFcRjH8dNNXL9/DNfkGqwspIwWSQYhIQZ3EUIWIQY/Bv/BTYokixQpQoTFj5LdYOZ/MHl/bp+vk4mNp16d73me73P6nuec6P9GuvEjgaQlnP5d0JCPHqxar3Iu/xxsbsMjznHmdbvL34OCjlgQ1Dbljj6CG1zh0uuMa197kdQDhrCBTdvGFNR0ihNcO6da2KeeYT2gAot4sFccYRRzpvUhVAv7llAZXqMU87jFPd6xg3KUYAtvUE17FlCWaw5BohrjaMUgulAFDXQCOkUHJpFyWxwkm3GBGuxC06/HMZ7RiWm8oMFtcZDMYB/d0Ge7Qx1WsI40NMwnDLgtDpIzmMUasjhAC5bRjz7sQbMZc1scJDWsImhweb7Xt9aAddV9IfTfFLvtzyOKPgGk7Ool30R10QAAAABJRU5ErkJggg==" InformativeScreenshot="e9db2660deba18aa8a32b70694ccc987.jpg" Selector="&lt;html app='msedge.exe' title='Find IATA services*' /&gt;" Title="Find IATA services - IATA Customer Portal" Url="https://portal.iata.org/s/services?tab=myServices" />
+          </uix:NApplicationCard.TargetApp>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </uix:NApplicationCard>
+      </Sequence>
+      <Sequence DisplayName="get User ID" sap:VirtualizedContainerService.HintSize="450,83.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,54" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+          <ui:CommentOut.Body>
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_FileIATA]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="334,190" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+              <ui:ForEachRow.Body>
+                <ActivityAction x:TypeArguments="sd:DataRow">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="552,509.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If Condition="[CurrentRow(0).ToString.Equals(in_RefundIATA)]" sap:VirtualizedContainerService.HintSize="510,422" sap2010:WorkflowViewState.IdRef="If_2">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If.Then>
+                        <Sequence sap:VirtualizedContainerService.HintSize="476,238" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Assign sap:VirtualizedContainerService.HintSize="434,85.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_1">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[output_IATA]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[CurrentRow(1).ToString]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:Break sap:VirtualizedContainerService.HintSize="434,25.333333333333332" sap2010:WorkflowViewState.IdRef="Break_1" />
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence sap:VirtualizedContainerService.HintSize="300,81.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEachRow.Body>
+            </ui:ForEachRow>
+          </ui:CommentOut.Body>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:CommentOut>
+        <Assign sap:VirtualizedContainerService.HintSize="434,85.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[output_IATA]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[In_IATAGroup]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </Sequence>
+      <Sequence DisplayName="Get User ID from IATA" sap:VirtualizedContainerService.HintSize="450,83.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence.Variables>
+          <Variable x:TypeArguments="x:String" Name="UserIDBSPLinkTicket" />
+        </Sequence.Variables>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'UserID' of ticket" sap:VirtualizedContainerService.HintSize="388,107.33333333333333" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+          <ui:Click.CursorPosition>
+            <ui:CursorPosition Position="Center">
+              <ui:CursorPosition.OffsetX>
+                <InArgument x:TypeArguments="x:Int32" />
+              </ui:CursorPosition.OffsetX>
+              <ui:CursorPosition.OffsetY>
+                <InArgument x:TypeArguments="x:Int32" />
+              </ui:CursorPosition.OffsetY>
+            </ui:CursorPosition>
+          </ui:Click.CursorPosition>
+          <ui:Click.Target>
+            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d47c1e04-aeed-4ba7-883f-c82e578cbd71" InformativeScreenshot="a072b2e5961ad70be1611dd04149c317" Selector="[string.Format(&quot;&lt;html app='msedge.exe' title='BSPlink - A GLOBAL VISION' /&gt;&lt;webctrl tableRow='2' tag='TABLE' /&gt;&lt;webctrl tag='TD' aaname='{0}' /&gt;&quot;, output_IATA)]" WaitForReady="INTERACTIVE">
+              <ui:Target.TimeoutMS>
+                <InArgument x:TypeArguments="x:Int32" />
+              </ui:Target.TimeoutMS>
+            </ui:Target>
+          </ui:Click.Target>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:Click>
+        <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Submit' of ticket" sap:VirtualizedContainerService.HintSize="388,107.33333333333333" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT">
+          <ui:Click.CursorPosition>
+            <ui:CursorPosition Position="Center">
+              <ui:CursorPosition.OffsetX>
+                <InArgument x:TypeArguments="x:Int32" />
+              </ui:CursorPosition.OffsetX>
+              <ui:CursorPosition.OffsetY>
+                <InArgument x:TypeArguments="x:Int32" />
+              </ui:CursorPosition.OffsetY>
+            </ui:CursorPosition>
+          </ui:Click.CursorPosition>
+          <ui:Click.Target>
+            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d47c1e04-aeed-4ba7-883f-c82e578cbd71" InformativeScreenshot="e181748db37f6d4e85e16b261da77397" Selector="&lt;html app='msedge.exe' title='BSPlink - A GLOBAL VISION' /&gt;&lt;webctrl id='tabla' tableRow='1' tag='TABLE' /&gt;&lt;webctrl id='iata_portal_entry' omit:tableRow='11' tag='INPUT' /&gt;" WaitForReady="INTERACTIVE">
+              <ui:Target.TimeoutMS>
+                <InArgument x:TypeArguments="x:Int32" />
+              </ui:Target.TimeoutMS>
+            </ui:Target>
+          </ui:Click.Target>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:Click>
+      </Sequence>
+    </Sequence>
+    <Sequence DisplayName="Processing BULK Refund" sap:VirtualizedContainerService.HintSize="702,2789.3333333333335" sap2010:WorkflowViewState.IdRef="Sequence_4">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="ui:UiElement" Name="BSPLINKDocument" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <uix:NCheckState DisplayName="Username Page Success - Check App State 'DOCUMENTS'" sap:VirtualizedContainerService.HintSize="668,57.333333333333336" sap2010:WorkflowViewState.IdRef="NCheckState_1" Timeout="150" Version="V3">
+        <uix:NCheckState.IfExists>
+          <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,106.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_16">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Sequence>
+        </uix:NCheckState.IfExists>
+        <uix:NCheckState.IfNotExists>
+          <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,207.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_17">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Delay Duration="00:01:30" sap:VirtualizedContainerService.HintSize="388,91.33333333333333" sap2010:WorkflowViewState.IdRef="Delay_1" />
+          </Sequence>
+        </uix:NCheckState.IfNotExists>
+        <uix:NCheckState.Target>
+          <uix:TargetAnchorable BrowserURL="https://www.newbsplink.iata.org/dashboards/general" CvElementArea="864, 302, 212, 64" CvTextArea="907, 324, 129, 21" CvTextArgument="DOCUMENTS" CvType="Button" DesignTimeRectangle="910, 317, 126, 36" DesignTimeScaleFactor="1.5" ElementType="Text" FriendlyName="'DOCUMENTS'" FullSelectorArgument="&lt;webctrl parentid='MENU.documents.label' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='MENU.documents.label' tag='SPAN' type='' class='' aaname='DOCUMENTS' check:innerText='DOCUMENTS' /&gt;" Guid="f55bd3d8-ee98-4338-ae38-f106766b77d7" InformativeScreenshot="9190177cacb0d3277ed33614a9d03ebf.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IATA BSP Link' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+        </uix:NCheckState.Target>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </uix:NCheckState>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Edge: IATA - BSPlink" sap:VirtualizedContainerService.HintSize="668,2601.3333333333335" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Never" OutUiElement="[BSPLINKDocument]" ScopeGuid="4772e439-7bbb-47a3-9fea-402dd86e7437" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Processing BSPLink Bulk" sap:VirtualizedContainerService.HintSize="634,2350" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Sequence DisplayName="Go to Documents / Open Ticket" sap:VirtualizedContainerService.HintSize="600,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="388,92" sap2010:WorkflowViewState.IdRef="Delay_3" />
+                <uix:NSelectItem DisplayName="Select Item 'DOCUMENTS'" sap:VirtualizedContainerService.HintSize="388,159.33333333333334" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="Document Enquiry" ScopeIdentifier="4772e439-7bbb-47a3-9fea-402dd86e7437" Version="V3">
+                  <uix:NSelectItem.Items>
+                    <scg:List x:TypeArguments="x:String" Capacity="5">
+                      <x:String>Document Enquiry</x:String>
+                      <x:String>RET Validation errors</x:String>
+                      <x:String>Credit Card Documents</x:String>
+                      <x:String>Net Remit Documents</x:String>
+                      <x:String>Post Billing Disputes</x:String>
+                    </scg:List>
+                  </uix:NSelectItem.Items>
+                  <uix:NSelectItem.Target>
+                    <uix:TargetAnchorable BrowserURL="https://www.newbsplink.iata.org/dashboards/general" CvElementArea="868, 297, 218, 61" CvTextArea="914, 318, 129, 19" CvTextArgument="DOCUMENTS" CvType="Button" DesignTimeRectangle="881, 311, 126, 36" DesignTimeScaleFactor="1.5" ElementType="Text" FriendlyName="'DOCUMENTS'" FullSelectorArgument="&lt;webctrl parentid='MENU.documents.label' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='SPAN' type='' class='' aaname='DOCUMENTS' check:innerText='DOCUMENTS' /&gt;" Guid="78ae2e8b-71ce-48e6-8045-b47668ee6483" ImageBase64="" InformativeScreenshot="9190177cacb0d3277ed33614a9d03ebf.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IATA BSP Link' /&gt;" SearchSteps="FuzzySelector" Version="V2" Visibility="Interactive" />
+                  </uix:NSelectItem.Target>
+                </uix:NSelectItem>
+                <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" sap2010:Annotation.AnnotationText="10 digits" DisplayName="Type Into 'INPUT'" sap:VirtualizedContainerService.HintSize="388,188" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[in_TicketBSPLink+ &quot;[k(enter)]&quot;]">
+                  <ui:TypeInto.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="0fc41ccc-7af6-45d1-bad1-ead01473a1bb" InformativeScreenshot="5d9951ad4ce7de35254e5ea853e63732" Selector="&lt;webctrl tag='INPUT' type='text' /&gt;">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                      <ui:Target.WaitForReady>
+                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                      </ui:Target.WaitForReady>
+                    </ui:Target>
+                  </ui:TypeInto.Target>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:TypeInto>
+              </Sequence>
+              <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="600,57.333333333333336" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                <ui:CommentOut.Body>
+                  <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="512,194" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Sequence DisplayName="Bulk Refund" sap:VirtualizedContainerService.HintSize="450,83.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <uix:NSelectItem DelayBefore="3000" DisplayName="Select Item 'ISSUE'" sap:VirtualizedContainerService.HintSize="388,159.33333333333334" sap2010:WorkflowViewState.IdRef="NSelectItem_2" Item="Issue RA" ScopeIdentifier="4772e439-7bbb-47a3-9fea-402dd86e7437" Version="V3">
+                        <uix:NSelectItem.Items>
+                          <scg:List x:TypeArguments="x:String" Capacity="2">
+                            <x:String>Issue RA</x:String>
+                            <x:String>Issue RN</x:String>
+                          </scg:List>
+                        </uix:NSelectItem.Items>
+                        <uix:NSelectItem.Target>
+                          <uix:TargetAnchorable BrowserURL="https://www.newbsplink.iata.org/documents/view/6031094918-31576-QVVlbDA4MTRfMjAyNDA4MDFfMDEuMDgxLnppcA%3D%3D" CvTextArea="1743, 527, 61, 21" CvTextArgument="ISSUE" CvType="Text" DesignTimeRectangle="1688, 511, 138, 54" DesignTimeScaleFactor="1.5" ElementType="Button" FriendlyName="'ISSUE'" FullSelectorArgument="&lt;webctrl tag='BUTTON' type='button' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='button' class='bspl-btn bspl-btn-primary' aaname='ISSUE' check:innerText='ISSUE' /&gt;" Guid="193eea3d-1131-4751-9548-7d5aace6c5a8" InformativeScreenshot="4c13c536911e7e0aaf67a8b898543546.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IATA BSP Link' /&gt;" SearchSteps="FuzzySelector" Version="V2" Visibility="Interactive" />
+                        </uix:NSelectItem.Target>
+                      </uix:NSelectItem>
+                      <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into 'AIRLINE'" sap:VirtualizedContainerService.HintSize="388,157.33333333333334" sap2010:WorkflowViewState.IdRef="TypeInto_2" SimulateType="True" Text="[in_Airline]">
+                        <ui:TypeInto.Target>
+                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d20d269c-f6ce-43f4-855b-7b3a943e1094" InformativeScreenshot="5117a34d8f70066e4ebe78681c27f84d" Selector="&lt;webctrl aria-role='combobox' tag='DIV' /&gt;">
+                            <ui:Target.TimeoutMS>
+                              <InArgument x:TypeArguments="x:Int32" />
+                            </ui:Target.TimeoutMS>
+                            <ui:Target.WaitForReady>
+                              <InArgument x:TypeArguments="ui:WaitForReady" />
+                            </ui:Target.WaitForReady>
+                          </ui:Target>
+                        </ui:TypeInto.Target>
+                      </ui:TypeInto>
+                    </Sequence>
+                  </Sequence>
+                </ui:CommentOut.Body>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:CommentOut>
+              <Sequence DisplayName="Bulk Refund" sap:VirtualizedContainerService.HintSize="600,2172.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:Hover DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateHover="{x:Null}" DisplayName="Hover 'SPAN'" sap:VirtualizedContainerService.HintSize="566,139.33333333333334" sap2010:WorkflowViewState.IdRef="Hover_1">
+                  <ui:Hover.CursorPosition>
+                    <ui:CursorPosition Position="Center">
+                      <ui:CursorPosition.OffsetX>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetX>
+                      <ui:CursorPosition.OffsetY>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetY>
+                    </ui:CursorPosition>
+                  </ui:Hover.CursorPosition>
+                  <ui:Hover.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="56b9da97-37b0-4582-a8ca-ca9250a779b5" InformativeScreenshot="e4472c7ddd0a690cdc6d4cac968e6e78" Selector="&lt;webctrl parentid='MENU.documents.label' tag='SPAN' /&gt;">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                      <ui:Target.WaitForReady>
+                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                      </ui:Target.WaitForReady>
+                    </ui:Target>
+                  </ui:Hover.Target>
+                </ui:Hover>
+                <Sequence DisplayName="Check Related Documents" sap:VirtualizedContainerService.HintSize="566,1945.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="sd:DataTable" Default="[New System.Data.DataTable]" Name="ExtractDataTable" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'Related Documents'" sap:VirtualizedContainerService.HintSize="532,139.33333333333334" sap2010:WorkflowViewState.IdRef="Click_12" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="46824c77-325d-485a-9089-702f2e94a610" InformativeScreenshot="3d6dc235dd2effb799d389286248edbc" Selector="&lt;webctrl aaname=' Related Documents ' tag='DIV' /&gt;">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                        <ui:Target.WaitForReady>
+                          <InArgument x:TypeArguments="ui:WaitForReady" />
+                        </ui:Target.WaitForReady>
+                      </ui:Target>
+                    </ui:Click.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:Click>
+                  <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[ExtractDataTable]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' Name='Document Number' ReferenceName='Document Number' ReferenceIdx='0'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' Name='Type' ReferenceName='Type' ReferenceIdx='1'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' Name='Airline' ReferenceName='Airline' ReferenceIdx='2'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' Name='Agent' ReferenceName='Agent' ReferenceIdx='3'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' Name='Status' ReferenceName='Status' ReferenceIdx='4'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' Name='Issue Date' ReferenceName='Issue Date' ReferenceIdx='5'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' Name='Billing Period' ReferenceName='Billing Period' ReferenceIdx='6'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' Name='Currency' ReferenceName='Currency' ReferenceIdx='7'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' Name='Amount Paid' ReferenceName='Amount Paid' ReferenceIdx='8'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Document Number' attr='fulltext' /&gt;&lt;column name='Type' attr='fulltext' /&gt;&lt;column name='Airline' attr='fulltext' /&gt;&lt;column name='Agent' attr='fulltext' /&gt;&lt;column name='Status' attr='fulltext' /&gt;&lt;column name='Issue Date' attr='fulltext' /&gt;&lt;column name='Billing Period' attr='fulltext' /&gt;&lt;column name='Currency' attr='fulltext' /&gt;&lt;column name='Amount Paid' attr='fulltext' /&gt;&lt;/extract-table&gt;" sap:VirtualizedContainerService.HintSize="532,192" sap2010:WorkflowViewState.IdRef="NExtractData_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="4772e439-7bbb-47a3-9fea-402dd86e7437" Version="V3">
+                    <uix:NExtractData.Target>
+                      <uix:TargetAnchorable DesignTimeRectangle="137, 456, 1680, 862" DesignTimeScaleFactor="1.5" FriendlyName="'Document NumberTypeAirl…'" FullSelectorArgument="&lt;webctrl class='simple-table' tag='TABLE' /&gt;" Guid="e3a88dfb-e490-4807-816b-54109e04ab63" InformativeScreenshot="21df426861ce2fd037cf30b6da85c01a.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IATA BSP Link' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
+                    </uix:NExtractData.Target>
+                  </uix:NExtractData>
+                  <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="532,118.66666666666667" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[ExtractDataTable.AsEnumerable.Last()(&quot;Status&quot;)]" />
+                  <If Condition="[ExtractDataTable.RowCount=0]" DisplayName="If No Related Documents = Process Refund" sap:VirtualizedContainerService.HintSize="532,1407.3333333333333" sap2010:WorkflowViewState.IdRef="If_3">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="530,892.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="No related documents = testing" sap:VirtualizedContainerService.HintSize="496,832.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'ISSUE'" sap:VirtualizedContainerService.HintSize="434,53.333333333333336" sap2010:WorkflowViewState.IdRef="Click_10" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                            <ui:Click.CursorPosition>
+                              <ui:CursorPosition Position="Center">
+                                <ui:CursorPosition.OffsetX>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetX>
+                                <ui:CursorPosition.OffsetY>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetY>
+                              </ui:CursorPosition>
+                            </ui:Click.CursorPosition>
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5229c298-73ef-4de2-a12a-127c966c06ea" InformativeScreenshot="612233c70cb939a31cd7b9f18bee08c8" Selector="&lt;webctrl tag='BUTTON' type='button' /&gt;">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                                <ui:Target.WaitForReady>
+                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                </ui:Target.WaitForReady>
+                              </ui:Target>
+                            </ui:Click.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:Click>
+                          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'ISSUE RA'" sap:VirtualizedContainerService.HintSize="434,53.333333333333336" sap2010:WorkflowViewState.IdRef="Click_11" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                            <ui:Click.CursorPosition>
+                              <ui:CursorPosition Position="Center">
+                                <ui:CursorPosition.OffsetX>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetX>
+                                <ui:CursorPosition.OffsetY>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetY>
+                              </ui:CursorPosition>
+                            </ui:Click.CursorPosition>
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5229c298-73ef-4de2-a12a-127c966c06ea" InformativeScreenshot="dfd850842e28479a292deef419591a57" Selector="&lt;webctrl aaname=' Issue RA ' tag='DIV' /&gt;">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                                <ui:Target.WaitForReady>
+                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                </ui:Target.WaitForReady>
+                              </ui:Target>
+                            </ui:Click.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:Click>
+                          <ui:TypeInto AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" ClickBeforeTyping="True" DisplayName="Type Into 'AIRLINE'" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="TypeInto_3" SimulateType="True" Text="[in_Airline]">
+                            <ui:TypeInto.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d20d269c-f6ce-43f4-855b-7b3a943e1094" InformativeScreenshot="5117a34d8f70066e4ebe78681c27f84d" Selector="&lt;webctrl aria-role='combobox' tag='DIV' /&gt;">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                                <ui:Target.WaitForReady>
+                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                </ui:Target.WaitForReady>
+                              </ui:Target>
+                            </ui:TypeInto.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:TypeInto>
+                          <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Mouse Scroll" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="NMouseScroll_2" InteractionMode="HardwareEvents" MovementUnits="15" Version="V3">
+                            <uix:NMouseScroll.SearchedElement>
+                              <uix:SearchedElement>
+                                <uix:SearchedElement.Target>
+                                  <uix:TargetAnchorable BrowserURL="https://www.newbsplink.iata.org/refunds/app/issue-ticket?documentId=6031094918-31576-QVVlbDA4MTRfMjAyNDA4MDFfMDEuMDgxLnppcA%3D%3D" CvTextArea="135, 534, 162, 22" CvTextArgument="Reason Details" CvType="Text" DesignTimeRectangle="137, 527, 528, 39" DesignTimeScaleFactor="1.5" ElementType="Text" FriendlyName="'Reason Details'" FullSelectorArgument="&lt;webctrl parentid='details' tag='H4' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='details' tag='H4' type='' class='section-title' aaname=' Reason Details ' check:innerText='Reason Details' /&gt;" Guid="165982bc-c3e6-4f6a-9d3c-0976ea0b6e62" InformativeScreenshot="ef605e3bb4da7ec55483fb78a9d0a697.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IATA BSP Link' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+                                </uix:SearchedElement.Target>
+                                <uix:SearchedElement.Timeout>
+                                  <InArgument x:TypeArguments="x:Double" />
+                                </uix:SearchedElement.Timeout>
+                              </uix:SearchedElement>
+                            </uix:NMouseScroll.SearchedElement>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NMouseScroll>
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DeselectAfter="True" DisplayName="Type Into 'Reason for refund'" EmptyFieldMode="MultiLine" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="4772e439-7bbb-47a3-9fea-402dd86e7437" Text="[in_BSPLinkRemarks]" Version="V3">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable BrowserURL="https://www.newbsplink.iata.org/refunds/app/issue-ticket?documentId=6031094918-31576-QVVlbDA4MTRfMjAyNDA4MDFfMDEuMDgxLnppcA%3D%3D" CvElementArea="134, 718, 533, 121" CvType="InputBox" DesignTimeRectangle="137, 722, 528, 114" DesignTimeScaleFactor="1.5" ElementType="InputBox" FriendlyName="'TEXTAREA ISVacT1FTH'" FullSelectorArgument="&lt;webctrl tag='TEXTAREA' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TEXTAREA' type='' class='ng-untouched ng-pristine ng-valid' aaname='Reason for refund' /&gt;" Guid="1d1e675c-7309-445e-8c66-c6391ccace94" ImageBase64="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" InformativeScreenshot="157cada467dc00aab9082c26d5431b7f.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IATA BSP Link' /&gt;" SearchSteps="FuzzySelector, Image, CV" Version="V2" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CvTextArea="135, 687, 168, 21" CvTextArgument="Reason for refund" CvType="Text" DesignTimeRectangle="137, 682, 167, 36" ElementType="Text" FriendlyName="'Reason for refund'" FullSelectorArgument="&lt;webctrl aaname='Reason for refund' parentid='details' tag='LABEL' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Reason for refund' parentid='details' tag='LABEL' type='' class='' check:innerText='Reason for refund' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, Image, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NTypeInto.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NTypeInto>
+                          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'BUTTON'" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                            <ui:Click.CursorPosition>
+                              <ui:CursorPosition Position="Center">
+                                <ui:CursorPosition.OffsetX>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetX>
+                                <ui:CursorPosition.OffsetY>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetY>
+                              </ui:CursorPosition>
+                            </ui:Click.CursorPosition>
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5229c298-73ef-4de2-a12a-127c966c06ea" InformativeScreenshot="612233c70cb939a31cd7b9f18bee08c8" Selector="&lt;webctrl tag='BUTTON' type='button' /&gt;">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                                <ui:Target.WaitForReady>
+                                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                                </ui:Target.WaitForReady>
+                              </ui:Target>
+                            </ui:Click.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:Click>
+                          <uix:NCheckState DisplayName="Check App State 'Issue Refund Application'" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="4772e439-7bbb-47a3-9fea-402dd86e7437" Version="V3">
+                            <uix:NCheckState.IfExists>
+                              <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,220.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'BUTTON'" sap:VirtualizedContainerService.HintSize="388,107.33333333333333" sap2010:WorkflowViewState.IdRef="Click_7" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                                  <ui:Click.CursorPosition>
+                                    <ui:CursorPosition Position="Center">
+                                      <ui:CursorPosition.OffsetX>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetX>
+                                      <ui:CursorPosition.OffsetY>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetY>
+                                    </ui:CursorPosition>
+                                  </ui:Click.CursorPosition>
+                                  <ui:Click.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5229c298-73ef-4de2-a12a-127c966c06ea" InformativeScreenshot="612233c70cb939a31cd7b9f18bee08c8" Selector="&lt;webctrl aaname='ISSUE' tag='BUTTON' type='button' idx='2' /&gt;">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                      <ui:Target.WaitForReady>
+                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                      </ui:Target.WaitForReady>
+                                    </ui:Target>
+                                  </ui:Click.Target>
+                                </ui:Click>
+                              </Sequence>
+                            </uix:NCheckState.IfExists>
+                            <uix:NCheckState.IfNotExists>
+                              <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,365.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'BUTTON1'" sap:VirtualizedContainerService.HintSize="388,107.33333333333333" sap2010:WorkflowViewState.IdRef="Click_8" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                                  <ui:Click.CursorPosition>
+                                    <ui:CursorPosition Position="Center">
+                                      <ui:CursorPosition.OffsetX>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetX>
+                                      <ui:CursorPosition.OffsetY>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetY>
+                                    </ui:CursorPosition>
+                                  </ui:Click.CursorPosition>
+                                  <ui:Click.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5229c298-73ef-4de2-a12a-127c966c06ea" InformativeScreenshot="612233c70cb939a31cd7b9f18bee08c8" Selector="&lt;webctrl tag='BUTTON' type='button' /&gt;">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                      <ui:Target.WaitForReady>
+                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                      </ui:Target.WaitForReady>
+                                    </ui:Target>
+                                  </ui:Click.Target>
+                                </ui:Click>
+                                <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'BUTTON'" sap:VirtualizedContainerService.HintSize="388,107.33333333333333" sap2010:WorkflowViewState.IdRef="Click_9" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                                  <ui:Click.CursorPosition>
+                                    <ui:CursorPosition Position="Center">
+                                      <ui:CursorPosition.OffsetX>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetX>
+                                      <ui:CursorPosition.OffsetY>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetY>
+                                    </ui:CursorPosition>
+                                  </ui:Click.CursorPosition>
+                                  <ui:Click.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5229c298-73ef-4de2-a12a-127c966c06ea" InformativeScreenshot="612233c70cb939a31cd7b9f18bee08c8" Selector="&lt;webctrl aaname='ISSUE' tag='BUTTON' type='button' idx='2' /&gt;">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                      <ui:Target.WaitForReady>
+                                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                                      </ui:Target.WaitForReady>
+                                    </ui:Target>
+                                  </ui:Click.Target>
+                                </ui:Click>
+                              </Sequence>
+                            </uix:NCheckState.IfNotExists>
+                            <uix:NCheckState.Target>
+                              <uix:TargetAnchorable BrowserURL="https://www.newbsplink.iata.org/refunds/app/issue-ticket?documentId=6031094918-31576-QVVlbDA4MTRfMjAyNDA4MDFfMDEuMDgxLnppcA%3D%3D" DesignTimeRectangle="634, 143, 675, 917" DesignTimeScaleFactor="1.5" FriendlyName="'Issue Refund'" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;bspl-dialog&amp;gt;div&amp;gt;div' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' tag='DIV' class='dialog ng-tns-c87-13 ng-trigger ng-trigger-animation' aaname='' check:text='Issue Refund Application close You are issuing a Refund Application:RTDN' /&gt;" Guid="cfc8a4ac-3da4-4a8c-bca0-6755930f97e7" InformativeScreenshot="30ed3508007a97dee9641af8a4b51996.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IATA BSP Link' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CvTextArea="708, 207, 399, 39" CvTextArgument="Issue Refund Application" CvType="Text" DesignTimeRectangle="709, 203, 398, 45" ElementType="Text" FriendlyName="'Issue Refund Application'" FullSelectorArgument="&lt;webctrl tag='H2' aaname='Issue Refund Application' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='H2' aaname='Issue Refund Application' type='' check:text='Issue Refund Application' /&gt;" SearchSteps="FuzzySelector, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NCheckState.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NCheckState>
+                          <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="Delay_4">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Delay>
+                          <Assign DisplayName="Assign Clear Robot Remarks" sap:VirtualizedContainerService.HintSize="434,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_3">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[out_RobotRemarks]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">
+                                <Literal x:TypeArguments="x:String" Value="" />
+                              </InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <uix:NGetText DisplayName="Get Text 'Refund Number'" sap:VirtualizedContainerService.HintSize="434,182" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="4772e439-7bbb-47a3-9fea-402dd86e7437" TextString="[out_RobotRemarks]" Version="V3">
+                            <uix:NGetText.Target>
+                              <uix:TargetAnchorable BrowserURL="https://www.newbsplink.iata.org/refunds/app/view/658500004305640" CvTextArea="90, 476, 154, 22" CvType="AnyWordGroup" DesignTimeRectangle="93, 472, 152, 33" DesignTimeScaleFactor="1.5" ElementType="Text" FriendlyName="'0402030088'" FullSelectorArgument="&lt;webctrl aaname='0402030088' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='SPAN' type='' class='' /&gt;" Guid="940a2da1-c0a4-4995-9f0d-31721fe16986" InformativeScreenshot="25ea3ededcb1f44f8a776ff365933e60.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='IATA BSP Link' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CvTextArea="92, 438, 148, 21" CvTextArgument="Refund Number" CvType="Text" DesignTimeRectangle="93, 438, 147, 25" ElementType="Text" FriendlyName="'Refund Number'" FullSelectorArgument="&lt;webctrl aaname='Refund Number' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Refund Number' tag='SPAN' type='' class='' check:innerText='Refund Number' /&gt;" ImageBase64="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" SearchSteps="FuzzySelector, Image, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NGetText.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NGetText>
+                        </Sequence>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="530,381.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="Related Document Exist" sap:VirtualizedContainerService.HintSize="496,321.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Assign sap:VirtualizedContainerService.HintSize="434,85.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_5">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[out_StatusTicketBSPLink]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[(ExtractDataTable.AsEnumerable.Last()("Status")).ToString]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign Clear Robot Remarks" sap:VirtualizedContainerService.HintSize="434,85.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_4">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[out_RobotRemarks]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">["Already Processed"+","+(ExtractDataTable.AsEnumerable.Last()("Status")).ToString]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </Sequence>
+            </Sequence>
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+          <uix:TargetApp Area="-11, -11, 1942, 1102" BrowserType="Edge" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAADaklEQVRYR+2WWYjPURSAR2PsaxFZZtIgETJjSxkSCuXBEtnK9iDFg7VEWR7IAwnZIwrZ1ywPlKUs2ZeUpShZyk78R/i+/5z/NLYZD6OoOfX1u/f+zj333nPPPfemlUmZ/LeSmZNIz8zNT8/KkUR6NP99yWJQBu8Fc2EEDI9y76zcRPlQ+zvCIBkwEHbBVjgOx2Ab7IbBUCHUS18w3hdegBNYHiyDFbAdXkH/UC9dwfXlMe6qv8IheA2X4AK8hQPgvx3oZkS30hMMV4dNcBoWwhnYDBvhbLSdirYa0a30BKPVYCfcBl1+C/bD3mhzO2wzFv58Aij3AaO4OGZCFqwC3XwEnoIrPgnPILUFayET7PMrW0Xp5wRawRrQjbq1KLr7CiRgMnSAe2As6PKV4Mot6/r70Akmgn2ugjZ+tOtYTrR1gRdyEzWoaOwG2MlBU+jej3AH2kF72AH7wGA8GGW3pyO0hVQfv0VtadsxVjNmreTgKaGxIcyCo6CLUxwGo133GvF50BLGQE8wKVm2rSucA3Uvg32L2tL2bGgUw34v/MiGdXARHOx8YPkxaPg5LIbCFVCuCYvAWFBH3R/7a3MDNI1uv5bMnHy3Ywlcg+uB5SegcV2roerRxQl4QtxT/6ljgNonZcMvCSu/ZnQpXlB2OwaAeX4kjALz/lDoDlVDtVC4B6rQ3g2GgP1SfYaBthqHasmCsi4dDWOhdrRVBHP9JGgTbc1hOnjk/E6FKdAi/jcDT4QT+WnSvxWUu8A7MIrrR1sPMNfr4oXRNg7eQH60fwC3Kq9Jh8/l+K6PdmOj4Mj9iaDsyu24j7s+g3vf1XvZmPMd5BDHqALf+tAZDLQvoHc8Df5zEQ4sn2BQmC9ZUF4KTmBB1D1uDu4JMbHchQbxry7cBD3R3jYvI8reGw4+D0xKc/1XoqBYGbznncCQuAVNPJ9hDpyA99Al9F2xR/MBJAONr/ngJZg/poGnYw+vp5IfLCia8zWmgdbQG1y9PATbndz40Pe/MWCK9Tjq/i2gjvHwCJy8XqqXHKQ4Qcm7wYxlbq8DM0C3GxdNwdNhfULoe5lZnx91k5m3pK8kU3MbMBhN29nqFCskC998nulKuN9IdkusJx+ePkCjXrFAP/lMqwrJpxhft8x6JesKZYO40EaZlMk/JGlp3wDf8P4ok18eZAAAAABJRU5ErkJggg==" InformativeScreenshot="fd6f19b11d9569821cebf65f43474c40.jpg" Selector="&lt;html app='msedge.exe' title='IATA BSP Link' /&gt;" Title="IATA BSP Link" Url="https://www.iata.org/en/services/finance/bsp/bsplink/" />
+        </uix:NApplicationCard.TargetApp>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </uix:NApplicationCard>
+      <ui:CloseTab Browser="[BSPLINKDocument]" DisplayName="Close Tab" sap:VirtualizedContainerService.HintSize="668,48" sap2010:WorkflowViewState.IdRef="CloseTab_1" />
+    </Sequence>
+  </Sequence>
+</Activity>
